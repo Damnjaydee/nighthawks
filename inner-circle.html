@@ -1,722 +1,2176 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Inner Circle</title>
-  <meta name="theme-color" content="#0b0b0b" />
-  <meta name="color-scheme" content="dark" />
-  <meta name="description" content="Inner Circle — invitation-only private dining by Nighthawks." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Inner Circle — private dining experiences by Nighthawks in New York City.">
+  <title>Inner Circle — Nighthawks</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 
   <style>
-    :root{
-      --bg:#0b0b0b;
-      --ink:#f5f3ee;
-      --muted:rgba(245,243,238,.72);
-      --muted2:rgba(245,243,238,.45);
-      --line:rgba(255,255,255,.09);
-      --ring:rgba(255,255,255,.85);
-      --serif:"Cormorant Garamond",ui-serif,Georgia,serif;
-      --sans:Inter,system-ui,-apple-system,sans-serif;
-      --max:1120px;
-      --navH:64px;
-      --radius:16px;
+    :root {
+      --bg: #0b0b0b;
+      --ink: #f5f3ee;
+      --muted: rgba(245,243,238,.72);
+      --muted2: rgba(245,243,238,.45);
+      --line: rgba(255,255,255,.09);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: Inter, system-ui, -apple-system, sans-serif;
+      --max: 1120px;
+      --navH: 64px;
+      --radius: 16px;
     }
 
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{
-      background:var(--bg);
-      color:var(--ink);
-      font-family:var(--sans);
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
-      min-height:100%;
-    }
-    a{color:inherit;text-decoration:none}
-    img{display:block;max-width:100%}
-    :where(a,button,input){outline:0}
-    :where(a,button,input):focus-visible{
-      outline:2px solid var(--ring);
-      outline-offset:2px;
-      border-radius:12px;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    .wrap{position:relative;z-index:2}
-    .container{max-width:var(--max);margin:0 auto;padding:0 24px}
+    html {
+      scroll-behavior: smooth;
+    }
 
-    /* ── NAV ── */
-    .nav{
-      position:fixed;inset:0 0 auto 0;
-      height:var(--navH);z-index:30;
-      background:rgba(0,0,0,.48);
-      border-bottom:1px solid var(--line);
-      backdrop-filter:saturate(140%) blur(14px);
-      -webkit-backdrop-filter:saturate(140%) blur(14px);
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
     }
-    .nav-inner{
-      height:100%;
-      display:flex;align-items:center;
-      justify-content:space-between;gap:14px;
-    }
-    .brand{display:flex;align-items:center;gap:10px;}
-    .brand img{height:26px;width:auto;border-radius:6px}
-    .brand span{
-      font-family:var(--serif);font-weight:600;
-      letter-spacing:.10em;text-transform:uppercase;
-      font-size:16px;color:rgba(245,243,238,.92);
-    }
-    .navlinks{display:flex;align-items:center;gap:20px;}
-    .navlinks a{
-      font-size:11px;letter-spacing:.09em;
-      text-transform:uppercase;color:rgba(245,243,238,.48);
-      transition:color .15s;
-    }
-    .navlinks a:hover{color:var(--ink)}
-    .btn{
-      display:inline-flex;align-items:center;justify-content:center;
-      height:36px;padding:0 16px;border-radius:999px;
-      font-weight:500;font-size:11px;letter-spacing:.07em;
-      border:1px solid transparent;white-space:nowrap;
-      transition:border-color .15s,color .15s;
-    }
-    .btn-outline{
-      background:transparent;
-      border-color:rgba(245,243,238,.28);
-      color:rgba(245,243,238,.72);
-    }
-    .btn-outline:hover{
-      border-color:rgba(245,243,238,.75);
-      color:var(--ink);
-    }
-    @media(max-width:880px){.navlinks{display:none}}
 
-    /* ── HERO ── */
-    .hero{
-      margin-top:var(--navH);
-      min-height:94vh;
-      display:grid;
-      place-items:end;
-      position:relative;
-      overflow:hidden;
-      border-bottom:1px solid var(--line);
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    :where(a,button,input):focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .container {
+      max-width: var(--max);
+      margin: auto;
+      padding: 0 24px;
+    }
+
+    /* NAVIGATION */
+
+    .nav {
+      position: fixed;
+      inset: 0 0 auto;
+      height: var(--navH);
+      z-index: 30;
+      background: rgba(0,0,0,.48);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      height: 26px;
+      width: auto;
+      border-radius: 6px;
+    }
+
+    .brand span {
+      font: 600 16px var(--serif);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .navlinks {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .navlinks a {
+      font-size: 11px;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      transition: color .2s;
+    }
+
+    .navlinks a:hover {
+      color: var(--ink);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: .07em;
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(245,243,238,.28);
+      color: var(--muted);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    /* HERO */
+
+    .hero {
+      margin-top: var(--navH);
+      min-height: 94vh;
+      display: grid;
+      place-items: end;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
       background:
-        linear-gradient(to bottom,
+        linear-gradient(
+          to bottom,
           rgba(0,0,0,.10) 0%,
           rgba(0,0,0,.55) 55%,
-          rgba(0,0,0,.92) 100%),
+          rgba(0,0,0,.92) 100%
+        ),
         url("assets/inner/hero.jpg") center/cover no-repeat;
     }
-    .hero-inner{width:100%;padding:0 0 80px;}
-    .eyebrow{
-      display:flex;align-items:center;gap:14px;
-      margin:0 0 22px;
-    }
-    .eyebrow span{
-      font-size:10px;letter-spacing:.34em;
-      text-transform:uppercase;color:rgba(245,243,238,.35);
-    }
-    .eyebrow-line{
-      width:40px;height:1px;
-      background:rgba(245,243,238,.16);
-    }
-    .hero h1{
-      font-family:var(--serif);font-weight:600;
-      font-size:78px;line-height:.94;
-      letter-spacing:-.01em;
-      margin:0 0 20px;max-width:10ch;
-    }
-    .hero h1 em{
-      font-style:italic;font-weight:500;
-      color:rgba(245,243,238,.48);
-    }
-    .hero-tagline{
-      font-size:12px;letter-spacing:.10em;
-      text-transform:uppercase;
-      color:rgba(245,243,238,.45);
-      margin:0 0 10px;
-    }
-    .hero-note{
-      font-size:10px;letter-spacing:.16em;
-      text-transform:uppercase;
-      color:rgba(245,243,238,.22);
-    }
-    @media(max-width:900px){.hero h1{font-size:56px}}
-    @media(max-width:520px){.hero h1{font-size:44px}}
 
-    /* ── SECTION BASE ── */
-    .section{border-bottom:1px solid var(--line)}
-    .pad{padding:88px 0}
-
-    /* ── EDITORIAL ── */
-    .editorial{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:72px;align-items:center;
-    }
-    .ed-label{
-      font-size:10px;letter-spacing:.34em;
-      text-transform:uppercase;
-      color:rgba(245,243,238,.28);
-      margin:0 0 22px;
-    }
-    .ed-h2{
-      font-family:var(--serif);font-size:50px;
-      font-weight:600;line-height:1.00;
-      letter-spacing:-.01em;margin:0 0 18px;
-    }
-    .ed-h2 em{
-      font-style:italic;font-weight:500;
-      color:rgba(245,243,238,.42);
-    }
-    .ed-p{
-      color:rgba(245,243,238,.52);
-      font-size:14px;line-height:1.95;
-      max-width:42ch;
-    }
-    .ed-img{
-      aspect-ratio:4/5;
-      border-radius:var(--radius);
-      overflow:hidden;
-      background:#111;
-      border:1px solid var(--line);
-    }
-    .ed-img img{
-      width:100%;height:100%;
-      object-fit:cover;
-      filter:saturate(88%) contrast(106%);
-      transition:transform .7s ease;
-    }
-    .ed-img:hover img{transform:scale(1.03)}
-    @media(max-width:860px){
-      .editorial{grid-template-columns:1fr;gap:36px;}
-      .ed-img{aspect-ratio:3/2;}
+    .hero-inner {
+      width: 100%;
+      padding-bottom: 80px;
     }
 
-    /* ── TRIPTYCH ── */
-    .triheader{
-      display:flex;align-items:flex-end;
-      justify-content:space-between;
-      margin:0 0 36px;
-      padding-bottom:18px;
-      border-bottom:1px solid var(--line);
-    }
-    .triheader h2{
-      font-family:var(--serif);font-size:38px;
-      font-weight:600;letter-spacing:-.01em;
-    }
-    .triheader span{
-      font-size:10px;letter-spacing:.2em;
-      text-transform:uppercase;
-      color:rgba(245,243,238,.28);
-    }
-    .triptych{
-      display:grid;
-      grid-template-columns:1.25fr 1fr 1fr;
-      gap:10px;
-    }
-    .shot{
-      border-radius:var(--radius);
-      overflow:hidden;background:#111;
-      position:relative;
-    }
-    .shot.tall{aspect-ratio:2/3}
-    .shot.sq{aspect-ratio:3/4}
-    .shot img{
-      width:100%;height:100%;
-      object-fit:cover;
-      filter:saturate(82%) contrast(110%);
-      transition:transform .65s ease;
-    }
-    .shot:hover img{transform:scale(1.05)}
-    .shot-label{
-      position:absolute;bottom:14px;left:16px;
-      font-size:10px;letter-spacing:.2em;
-      text-transform:uppercase;
-      color:rgba(245,243,238,.45);
-      z-index:2;
-    }
-    @media(max-width:860px){
-      .triptych{grid-template-columns:1fr 1fr;gap:8px}
-      .shot.tall{grid-row:span 2}
-    }
-    @media(max-width:520px){
-      .triptych{grid-template-columns:1fr}
-      .shot.tall{grid-row:auto}
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
     }
 
-    /* ── STATEMENT ── */
-    .statement{
-      text-align:center;
-      padding:100px 0;
-    }
-    .stmt-pre{
-      font-size:10px;letter-spacing:.34em;
-      text-transform:uppercase;
-      color:rgba(245,243,238,.24);
-      margin:0 0 28px;
-    }
-    .stmt-h2{
-      font-family:var(--serif);font-size:58px;
-      font-weight:600;line-height:1.01;
-      letter-spacing:-.01em;
-    }
-    .stmt-h2 em{
-      font-style:italic;
-      color:rgba(245,243,238,.38);
-    }
-    .stmt-note{
-      margin:28px auto 0;
-      font-size:11px;letter-spacing:.16em;
-      text-transform:uppercase;
-      color:rgba(245,243,238,.2);
-    }
-    @media(max-width:700px){.stmt-h2{font-size:40px}}
-
-    /* ── GATE ── */
-    .gate-wrap{
-      padding:88px 0;
-      display:grid;place-items:center;
-    }
-    .panel{
-      width:min(560px,96vw);
-      background:rgba(6,6,6,.75);
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      padding:36px;
-      backdrop-filter:blur(18px);
-      -webkit-backdrop-filter:blur(18px);
-    }
-    .panel-eye{
-      font-size:10px;letter-spacing:.30em;
-      text-transform:uppercase;
-      color:rgba(245,243,238,.26);
-      margin:0 0 16px;
-    }
-    .panel-h3{
-      font-family:var(--serif);font-weight:600;
-      font-size:34px;letter-spacing:-.01em;
-      margin:0 0 10px;
-    }
-    .panel-desc{
-      color:rgba(245,243,238,.46);
-      font-size:13px;line-height:1.75;
-      margin:0 0 26px;
-    }
-    .code-row{display:flex;gap:10px;align-items:stretch;}
-    .code-input{
-      flex:1;padding:14px 16px;
-      border:1px solid var(--line);
-      background:rgba(255,255,255,.04);
-      color:var(--ink);border-radius:12px;
-      font:500 14px/1 var(--sans);
-      letter-spacing:.10em;
-      transition:border-color .15s;
-    }
-    .code-input::placeholder{color:rgba(245,243,238,.22)}
-    .code-input:focus{border-color:rgba(245,243,238,.36)}
-    .code-btn{
-      padding:14px 22px;
-      background:#f5f3ee;color:#0b0b0b;
-      border:none;border-radius:999px;
-      cursor:pointer;
-      font:600 11px/1 var(--sans);
-      letter-spacing:.09em;text-transform:uppercase;
-      white-space:nowrap;
-      transition:filter .15s;
-    }
-    .code-btn:hover{filter:brightness(.93)}
-    .code-btn:disabled{opacity:.4;cursor:not-allowed}
-    .code-help{
-      margin-top:14px;font-size:11px;
-      color:rgba(245,243,238,.26);letter-spacing:.04em;
-    }
-    .msg-error{
-      margin-top:10px;color:#ff6b6b;
-      font-size:12px;display:none;
-    }
-    .msg-checking{
-      margin-top:10px;
-      color:rgba(245,243,238,.36);
-      font-size:12px;display:none;
+    .eyebrow span {
+      font-size: 10px;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+      color: var(--muted2);
     }
 
-    /* ── ARCHIVES ── */
-    .archives{display:none}
-    .arch-head{
-      display:flex;align-items:flex-end;
-      justify-content:space-between;
-      gap:12px;margin:0 0 28px;
-      border-bottom:1px solid var(--line);
-      padding-bottom:16px;
+    .eyebrow-line {
+      width: 40px;
+      height: 1px;
+      background: var(--line);
     }
-    .arch-head h2{
-      font-family:var(--serif);font-weight:600;
-      font-size:30px;letter-spacing:.04em;
-      text-transform:uppercase;
-    }
-    .arch-head small{
-      color:rgba(245,243,238,.34);font-size:11px;
-      letter-spacing:.06em;
-    }
-    .ev-grid{
-      display:grid;gap:20px;
-      grid-template-columns:repeat(12,1fr);
-    }
-    .ev{
-      grid-column:span 4;
-      display:flex;flex-direction:column;gap:10px;
-    }
-    .ev-photo{
-      aspect-ratio:4/5;
-      border-radius:var(--radius);overflow:hidden;
-      border:1px solid var(--line);background:#111;
-      cursor:pointer;
-    }
-    .ev-photo img{
-      width:100%;height:100%;
-      object-fit:cover;
-    }
-    .ev-name{
-      border:1px solid var(--line);
-      background:rgba(255,255,255,.03);
-      border-radius:12px;padding:10px 14px;
-      font-size:13px;color:rgba(245,243,238,.86);
-      text-align:center;
-    }
-    .ev-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    .ev-chip{
-      border:1px solid var(--line);background:transparent;
-      color:rgba(245,243,238,.46);border-radius:12px;
-      padding:8px 12px;text-align:center;font-size:11px;
-    }
-    @media(max-width:1000px){.ev{grid-column:span 6}}
-    @media(max-width:640px){.ev{grid-column:span 12}}
 
-    /* ── DRAWER ── */
-    .drawer-backdrop{
-      position:fixed;inset:0;
-      background:rgba(0,0,0,.62);
-      opacity:0;pointer-events:none;
-      transition:opacity .22s ease;z-index:80;
+    .hero h1 {
+      font: 600 78px/.94 var(--serif);
+      letter-spacing: -.01em;
+      margin-bottom: 20px;
+      max-width: 10ch;
     }
-    .drawer{
-      position:fixed;top:0;right:0;
-      width:min(520px,96vw);height:100%;
-      background:#0e0e0e;color:var(--ink);
-      border-left:1px solid var(--line);
-      transform:translateX(100%);
-      transition:transform .26s ease;
-      z-index:81;display:flex;flex-direction:column;
-    }
-    .drawer.open{transform:translateX(0)}
-    .drawer-backdrop.open{opacity:1;pointer-events:auto}
-    .drawer-head{
-      display:flex;align-items:center;
-      justify-content:space-between;
-      padding:18px 22px;
-      border-bottom:1px solid var(--line);
-    }
-    .drawer-head h3{
-      font-family:var(--serif);font-size:24px;font-weight:600;
-    }
-    .drawer-close{
-      border:1px solid var(--line);background:transparent;
-      color:rgba(245,243,238,.52);
-      padding:8px 14px;border-radius:999px;
-      cursor:pointer;font:500 11px/1 var(--sans);
-      letter-spacing:.07em;text-transform:uppercase;
-      transition:color .15s,border-color .15s;
-    }
-    .drawer-close:hover{
-      color:var(--ink);
-      border-color:rgba(245,243,238,.36);
-    }
-    .drawer-body{
-      padding:22px;overflow:auto;
-      display:grid;gap:18px;
-    }
-    .drawer-row{display:grid;gap:6px}
-    .drawer-row strong{
-      font-size:10px;letter-spacing:.22em;
-      text-transform:uppercase;
-      color:rgba(245,243,238,.32);
-    }
-    .drawer-row p{
-      color:rgba(245,243,238,.68);
-      line-height:1.78;font-size:14px;
-    }
-    .reserve-btn{
-      display:block;margin-top:6px;padding:15px;
-      background:#f5f3ee;color:#0b0b0b;
-      border-radius:999px;text-align:center;
-      font:600 12px/1 var(--sans);
-      letter-spacing:.07em;text-transform:uppercase;
-      transition:filter .15s;
-    }
-    .reserve-btn:hover{filter:brightness(.93)}
 
-    /* ── FOOTER ── */
-    .footer{
-      padding:28px 0;
-      color:rgba(245,243,238,.26);
-      font-size:11px;letter-spacing:.07em;
-      border-top:1px solid var(--line);
-      text-align:center;
+    .hero h1 em {
+      font-weight: 500;
+      color: var(--muted2);
     }
-    .footer a{
-      color:rgba(245,243,238,.36);
-      transition:color .15s;
+
+    .hero-tagline {
+      font-size: 12px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
     }
-    .footer a:hover{color:rgba(245,243,238,.75)}
-    .footer-links{margin-top:8px}
+
+    .hero-note {
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted2);
+    }
+
+    /* EDITORIAL */
+
+    .section {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .pad {
+      padding: 88px 0;
+    }
+
+    .editorial {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .ed-label,
+    .section-label {
+      font-size: 10px;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      margin-bottom: 22px;
+    }
+
+    .ed-h2 {
+      font: 600 50px/1 var(--serif);
+      margin-bottom: 18px;
+    }
+
+    .ed-h2 em {
+      font-weight: 500;
+      color: var(--muted2);
+    }
+
+    .ed-p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.95;
+      max-width: 42ch;
+    }
+
+    .ed-img {
+      aspect-ratio: 4/5;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #111;
+      border: 1px solid var(--line);
+    }
+
+    .ed-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(88%) contrast(106%);
+      transition: transform .7s;
+    }
+
+    .ed-img:hover img {
+      transform: scale(1.03);
+    }
+
+    /* PHOTO GALLERY */
+
+    .triheader {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 36px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .triheader h2 {
+      font: 600 38px/1.1 var(--serif);
+    }
+
+    .triheader span {
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted2);
+    }
+
+    .triptych {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    .shot {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #111;
+    }
+
+    .shot.tall {
+      aspect-ratio: 2/3;
+    }
+
+    .shot.sq {
+      aspect-ratio: 3/4;
+    }
+
+    .shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(82%) contrast(110%);
+      transition: transform .65s;
+    }
+
+    .shot:hover img {
+      transform: scale(1.05);
+    }
+
+    .shot-label {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-shadow: 0 2px 8px #000;
+    }
+
+    /* STATEMENT */
+
+    .statement {
+      text-align: center;
+      padding: 100px 0;
+    }
+
+    .stmt-pre {
+      font-size: 10px;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      margin-bottom: 28px;
+    }
+
+    .stmt-h2 {
+      font: 600 58px/1.01 var(--serif);
+    }
+
+    .stmt-h2 em {
+      color: var(--muted2);
+    }
+
+    .stmt-note {
+      margin-top: 28px;
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted2);
+    }
+
+    /* DINNER 002 */
+
+    .dinner-section {
+      scroll-margin-top: var(--navH);
+    }
+
+    .dinner-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 70px;
+      padding: 90px 0;
+      align-items: start;
+    }
+
+    .dinner-title {
+      font: 600 clamp(46px,5.5vw,68px)/.98 var(--serif);
+      margin-bottom: 22px;
+    }
+
+    .dinner-title em {
+      color: var(--muted2);
+      font-weight: 500;
+    }
+
+    .dinner-intro {
+      max-width: 46ch;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .dinner-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .dinner-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted2);
+      font-size: 10px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--muted2);
+    }
+
+    .dinner-heading {
+      font: 600 32px/1.07 var(--serif);
+      margin-bottom: 12px;
+    }
+
+    .dinner-note {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .waitlist-form {
+      display: grid;
+      gap: 15px;
+      margin-top: 24px;
+    }
+
+    .form-field {
+      display: grid;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .form-field input {
+      width: 100%;
+      min-height: 48px;
+      color: var(--ink);
+      background: #111;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .form-submit {
+      padding: 14px 22px;
+      min-height: 48px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 11px;
+      letter-spacing: .12em;
+      font-weight: 600;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .form-submit:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    .fineprint {
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--muted2);
+    }
+
+    .form-feedback {
+      min-height: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    /* INVITATION ACCESS */
+
+    #access {
+      scroll-margin-top: var(--navH);
+    }
+
+    .gate-wrap {
+      padding: 88px 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .panel {
+      width: min(560px,96vw);
+      background: rgba(6,6,6,.75);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 36px;
+      backdrop-filter: blur(18px);
+    }
+
+    .panel-eye {
+      font-size: 10px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      margin-bottom: 16px;
+    }
+
+    .panel-h3 {
+      font: 600 34px var(--serif);
+      margin-bottom: 10px;
+    }
+
+    .panel-desc {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.75;
+      margin-bottom: 26px;
+    }
+
+    .code-row {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .code-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 48px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--ink);
+      border-radius: 12px;
+      font: 500 14px var(--sans);
+      letter-spacing: .1em;
+    }
+
+    .code-input::placeholder {
+      color: var(--muted2);
+    }
+
+    .code-input:focus {
+      border-color: var(--muted);
+    }
+
+    .code-btn {
+      padding: 14px 22px;
+      background: var(--ink);
+      color: var(--bg);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      font: 600 11px var(--sans);
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .code-btn:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .code-help {
+      margin-top: 14px;
+      font-size: 11px;
+      color: var(--muted2);
+    }
+
+    .msg-error {
+      margin-top: 12px;
+      color: #ff9494;
+      font-size: 12px;
+      display: none;
+      line-height: 1.6;
+    }
+
+    .msg-checking {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      display: none;
+    }
+
+    /* PRIVATE INVITATION */
+
+    .invite-section {
+      display: none;
+      padding: 100px 0 90px;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: var(--navH);
+    }
+
+    .invite-section.visible {
+      display: block;
+    }
+
+    .invite-overline {
+      font-size: 10px;
+      letter-spacing: .3em;
+      color: var(--muted2);
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .invite-heading {
+      font: 600 clamp(46px,7vw,78px)/.98 var(--serif);
+      max-width: 750px;
+      margin-bottom: 22px;
+    }
+
+    .invite-intro {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.85;
+      max-width: 540px;
+      margin-bottom: 40px;
+    }
+
+    .invite-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .invite-photo {
+      min-height: 420px;
+      background: linear-gradient(145deg,#29231d,#0b0b0b);
+      position: relative;
+    }
+
+    /* NEW TYPOGRAPHY-ONLY INVITATION DESIGN */
+
+    .invite-photo.invite-photo--type {
+      position: relative;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 45px 30px;
+      text-align: center;
+      isolation: isolate;
+      background:
+        radial-gradient(
+          ellipse at 50% 42%,
+          #373029 0%,
+          #201c19 42%,
+          #101010 80%,
+          #0b0b0b 100%
+        );
+    }
+
+    .invite-photo--type::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(210,190,155,.18);
+      pointer-events: none;
+    }
+
+    .invite-type-kicker {
+      color: #c8ae80;
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 1.8;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+    }
+
+    .invite-type-title {
+      max-width: 390px;
+      color: #f5f1e8;
+      font-family: var(--serif);
+      font-size: clamp(46px,5vw,70px);
+      font-weight: 500;
+      line-height: .94;
+      letter-spacing: -.02em;
+    }
+
+    .invite-type-title em {
+      display: block;
+      margin-top: 10px;
+      color: #bcb0a1;
+      font-weight: 500;
+    }
+
+    .invite-type-divider {
+      width: 38px;
+      height: 1px;
+      background: #af9169;
+    }
+
+    .invite-type-footer {
+      color: #c2b9ac;
+      font-size: 10px;
+      line-height: 1.8;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .invite-details {
+      padding: clamp(25px,4vw,54px);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 17px;
+    }
+
+    .invite-kicker {
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--muted2);
+    }
+
+    .invite-event-title {
+      font: 600 clamp(34px,4vw,52px)/1 var(--serif);
+    }
+
+    .invite-detail {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .invite-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      margin-top: 15px;
+      padding: 0 25px;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 999px;
+      font: 600 11px var(--sans);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .invite-secondary {
+      display: inline-block;
+      margin-top: 20px;
+      font-size: 11px;
+      letter-spacing: .09em;
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+
+    .invite-empty {
+      padding: 48px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* PRIVATE ARCHIVE */
+
+    .archives {
+      display: none;
+    }
+
+    .arch-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .arch-head h2 {
+      font: 600 30px var(--serif);
+    }
+
+    .arch-head small {
+      color: var(--muted2);
+      font-size: 11px;
+    }
+
+    .ev-grid {
+      display: grid;
+      grid-template-columns: repeat(12,1fr);
+      gap: 20px;
+    }
+
+    .ev {
+      grid-column: span 4;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ev-photo {
+      aspect-ratio: 4/5;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #111;
+      cursor: pointer;
+    }
+
+    .ev-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ev-name {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .ev-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .ev-chip {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 12px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 11px;
+    }
+
+    /* WELCOME OVERLAY */
+
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: var(--bg);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .welcome-overlay.visible {
+      display: flex;
+    }
+
+    .welcome-content {
+      max-width: 580px;
+    }
+
+    .welcome-mark {
+      font: 500 19px var(--serif);
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 65px;
+    }
+
+    .welcome-check {
+      font-size: 28px;
+      margin-bottom: 18px;
+    }
+
+    .welcome-title {
+      font: 600 clamp(44px,8vw,76px)/.95 var(--serif);
+      margin-bottom: 20px;
+    }
+
+    .welcome-copy {
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 45px;
+    }
+
+    .welcome-continue {
+      min-height: 48px;
+      padding: 0 25px;
+      background: var(--ink);
+      color: var(--bg);
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      font: 600 11px var(--sans);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    /* EVENT DRAWER */
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.62);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .22s;
+      z-index: 80;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(520px,96vw);
+      height: 100%;
+      background: #0e0e0e;
+      border-left: 1px solid var(--line);
+      transform: translateX(100%);
+      transition: transform .26s;
+      z-index: 81;
+      display: flex;
+      flex-direction: column;
+      visibility: hidden;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .drawer-head h3 {
+      font: 600 24px var(--serif);
+    }
+
+    .drawer-close {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 11px;
+    }
+
+    .drawer-body {
+      padding: 22px;
+      overflow: auto;
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
+    .drawer-row {
+      display: grid;
+      gap: 6px;
+    }
+
+    .drawer-row strong {
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--muted2);
+    }
+
+    .drawer-row p {
+      color: var(--muted);
+      line-height: 1.78;
+      font-size: 14px;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      padding: 28px 0;
+      color: var(--muted2);
+      font-size: 11px;
+      letter-spacing: .07em;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .footer a {
+      color: var(--muted);
+    }
+
+    .footer-links {
+      margin-top: 8px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1000px) {
+      .ev {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 880px) {
+      .navlinks {
+        display: none;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .editorial {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .ed-img {
+        aspect-ratio: 3/2;
+      }
+
+      .triptych {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .shot.tall {
+        grid-row: span 2;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .dinner-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 70px 0;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .hero h1 {
+        font-size: 56px;
+      }
+
+      .stmt-h2 {
+        font-size: 40px;
+      }
+
+      .invite-card {
+        grid-template-columns: 1fr;
+      }
+
+      .invite-photo {
+        min-height: 280px;
+      }
+
+      .invite-section {
+        padding: 72px 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .ev {
+        grid-column: span 12;
+      }
+
+      .triptych {
+        grid-template-columns: 1fr;
+      }
+
+      .shot.tall {
+        grid-row: auto;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .pad {
+        padding: 64px 0;
+      }
+
+      .hero {
+        min-height: 84svh;
+      }
+
+      .hero-inner {
+        padding-bottom: 54px;
+      }
+
+      .hero h1 {
+        font-size: clamp(44px,12vw,60px);
+      }
+
+      .ed-h2 {
+        font-size: clamp(40px,11vw,50px);
+      }
+
+      .triheader {
+        align-items: flex-start;
+        gap: 14px;
+        flex-direction: column;
+      }
+
+      .panel {
+        width: calc(100vw - 32px);
+        padding: 24px;
+      }
+
+      .code-row {
+        flex-direction: column;
+      }
+
+      .code-btn {
+        min-height: 48px;
+      }
+
+      .dinner-panel {
+        padding: 24px;
+      }
+
+      .invite-empty {
+        padding: 28px;
+      }
+
+      .invite-photo.invite-photo--type {
+        min-height: 340px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 
 <body>
+
+  <!-- NAVIGATION -->
+
   <header class="nav">
     <div class="container nav-inner">
+
       <a class="brand" href="index.html" aria-label="Nighthawks home">
-        <img src="assets/logo-white.jpg" alt="Nighthawks" />
+        <img src="assets/logo-white.jpg" alt="Nighthawks">
         <span>Nighthawks</span>
       </a>
-      <nav class="navlinks" aria-label="Primary">
-        <a href="membership.html">Membership</a>
+
+      <nav class="navlinks" aria-label="Primary navigation">
+        <a href="#dinner-002">Dinner 002</a>
         <a href="archive.html">Archive</a>
       </nav>
-      <a class="btn btn-outline" href="#access">Enter Invite Code</a>
+
+      <a class="btn btn-outline" href="#access">
+        Enter Invite Code
+      </a>
+
     </div>
   </header>
 
-  <div class="wrap">
+  <main>
 
     <!-- HERO -->
-    <section class="hero" aria-label="Inner Circle hero">
+
+    <section class="hero" aria-label="Inner Circle">
       <div class="container hero-inner">
+
         <div class="eyebrow">
           <span>Inner Circle</span>
           <div class="eyebrow-line"></div>
           <span>New York City</span>
         </div>
-        <h1>The table<br/><em>is the<br/>gallery.</em></h1>
-        <p class="hero-tagline">One chef &nbsp;·&nbsp; One location &nbsp;·&nbsp; One night</p>
-        <p class="hero-note">Locations revealed day-of &nbsp;·&nbsp; Invitations issued privately</p>
+
+        <h1>
+          The table<br>
+          <em>is the<br>gallery.</em>
+        </h1>
+
+        <p class="hero-tagline">
+          One chef &nbsp;·&nbsp;
+          One location &nbsp;·&nbsp;
+          One night
+        </p>
+
+        <p class="hero-note">
+          Locations revealed day-of &nbsp;·&nbsp;
+          Invitations issued privately
+        </p>
+
       </div>
     </section>
 
-    <!-- EDITORIAL -->
+    <!-- ABOUT INNER CIRCLE -->
+
     <section class="section">
-      <div class="container pad">
-        <div class="editorial">
-          <div class="editorial-text">
-            <p class="ed-label">What we are</p>
-            <h2 class="ed-h2">A roaming<br/><em>test kitchen.</em></h2>
-            <p class="ed-p">Inner Circle is a private dining experience hosted in unexpected spaces across New York City — rooftops, lofts, galleries, gardens. Each dinner features a chef presenting an original menu to an intimate room of 12 to 20 guests. The food is art. The room is the canvas.</p>
-          </div>
-          <div class="ed-img">
-            <img src="assets/inner/editorial.jpg" alt="Private dining setting" loading="lazy"/>
-          </div>
+      <div class="container pad editorial">
+
+        <div>
+          <p class="ed-label">What we are</p>
+
+          <h2 class="ed-h2">
+            A roaming<br>
+            <em>test kitchen.</em>
+          </h2>
+
+          <p class="ed-p">
+            Inner Circle is a private dining experience hosted in
+            unexpected spaces across New York City — rooftops,
+            lofts, galleries, gardens. Each dinner features a chef
+            presenting an original menu to an intimate gathering
+            of guests. The food is art. The room is the canvas.
+          </p>
         </div>
+
+        <div class="ed-img">
+          <img
+            src="assets/inner/editorial.jpg"
+            alt="Private dining setting"
+            loading="lazy">
+        </div>
+
       </div>
     </section>
 
-    <!-- TRIPTYCH -->
+    <!-- GALLERY -->
+
     <section class="section">
       <div class="container pad">
+
         <div class="triheader">
-          <h2>Every dinner,<br/>a different world.</h2>
+          <h2>
+            Every dinner,<br>
+            a different world.
+          </h2>
           <span>Past settings</span>
         </div>
+
         <div class="triptych">
+
           <div class="shot tall">
-            <img src="assets/inner/grid-1.jpg" alt="Outdoor dinner setting" loading="lazy"/>
+            <img
+              src="assets/inner/grid-1.jpg"
+              alt="Dinner setting"
+              loading="lazy">
             <span class="shot-label">The garden</span>
           </div>
+
           <div class="shot sq">
-            <img src="assets/inner/grid-2.jpg" alt="Chef plating" loading="lazy"/>
+            <img
+              src="assets/inner/grid-2.jpg"
+              alt="Chef plating"
+              loading="lazy">
             <span class="shot-label">The kitchen</span>
           </div>
+
           <div class="shot sq">
-            <img src="assets/inner/grid-3.jpg" alt="Plated dish" loading="lazy"/>
+            <img
+              src="assets/inner/grid-3.jpg"
+              alt="Plated dish"
+              loading="lazy">
             <span class="shot-label">The plate</span>
           </div>
+
         </div>
       </div>
     </section>
 
     <!-- STATEMENT -->
+
     <section class="section">
-      <div class="container">
-        <div class="statement">
-          <p class="stmt-pre">Invite Only</p>
-          <h2 class="stmt-h2">Interesting people.<br/><em>One table.</em></h2>
-          <p class="stmt-note">You were chosen. Not everyone is.</p>
+      <div class="container statement">
+
+        <p class="stmt-pre">Invite Only</p>
+
+        <h2 class="stmt-h2">
+          Interesting people.<br>
+          <em>One table.</em>
+        </h2>
+
+        <p class="stmt-note">
+          You were chosen. Not everyone is.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- DINNER 002 WAITLIST -->
+    <!-- CLOSED UNTIL VENUE AND CHEFS ARE SECURED -->
+
+    <section id="dinner-002" class="section dinner-section">
+      <div class="container dinner-layout">
+
+        <div>
+          <p class="section-label">
+            Inner Circle / The next gathering
+          </p>
+
+          <h2 class="dinner-title">
+            Dinner 002.<br>
+            <em>Taking shape.</em>
+          </h2>
+
+          <p class="dinner-intro">
+            A different space. A different menu. A new set of
+            stories around one table. The Dinner waiting list
+            will open soon. Joining the list will not guarantee
+            a reservation.
+          </p>
+        </div>
+
+        <div class="dinner-panel" id="waitlistPanel">
+
+          <p class="dinner-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="waitlistStatus">
+              Waitlist not yet open
+            </span>
+          </p>
+
+          <h3 class="dinner-heading" id="waitlistHeading">
+            The next seat starts here.
+          </h3>
+
+          <p class="dinner-note" id="waitlistNote">
+            The waiting list is currently closed. The location
+            and chef collaboration are being finalized.
+            Please return for the announcement.
+          </p>
+
+          <form id="waitlistForm" class="waitlist-form" hidden>
+
+            <label class="form-field">
+              Full name
+              <input
+                name="full_name"
+                type="text"
+                autocomplete="name"
+                minlength="2"
+                maxlength="100"
+                required>
+            </label>
+
+            <label class="form-field">
+              Email address
+              <input
+                name="email"
+                type="email"
+                autocomplete="email"
+                maxlength="254"
+                required>
+            </label>
+
+            <button
+              id="waitlistSubmit"
+              class="form-submit"
+              type="submit">
+              Join the waiting list
+            </button>
+
+            <p class="fineprint">
+              Joining the waiting list does not reserve a
+              seat or guarantee an invitation.
+            </p>
+
+          </form>
+
+          <p
+            id="waitlistFeedback"
+            class="form-feedback"
+            role="status"
+            aria-live="polite"></p>
+
         </div>
       </div>
     </section>
 
-    <!-- ACCESS GATE -->
+    <!-- PRIVATE INVITATION ACCESS -->
+
     <section id="access" class="section">
       <div class="gate-wrap">
+
         <div class="panel">
           <p class="panel-eye">The Circle — Access</p>
-          <h3 class="panel-h3">You've been chosen.</h3>
-          <p class="panel-desc">Enter the code from your invitation to unlock the Inner Circle archives and upcoming dinners.</p>
-          <div class="code-row">
-            <input
-              id="code"
-              class="code-input"
-              type="text"
-              inputmode="text"
-              autocomplete="one-time-code"
-              placeholder="Enter your code"
-              aria-label="Access code"
-            />
-            <button id="enter" class="code-btn" type="button">Enter</button>
+
+          <h3 class="panel-h3">
+            You've been chosen.
+          </h3>
+
+          <p class="panel-desc">
+            Enter the code from your invitation to access
+            your private Inner Circle experience.
+          </p>
+
+          <form id="inviteForm" novalidate>
+            <div class="code-row">
+
+              <input
+                id="code"
+                class="code-input"
+                type="text"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                placeholder="Enter your code"
+                aria-label="Invitation access code"
+                aria-describedby="checking err"
+                required>
+
+              <button
+                id="enter"
+                class="code-btn"
+                type="submit">
+                Enter
+              </button>
+
+            </div>
+          </form>
+
+          <div
+            id="checking"
+            class="msg-checking"
+            role="status">
+            Checking invitation…
           </div>
-          <div id="checking" class="msg-checking">Checking...</div>
-          <div id="err" class="msg-error">That code isn't valid. Check your invitation.</div>
-          <p class="code-help">Codes are not case sensitive.</p>
+
+          <div
+            id="err"
+            class="msg-error"
+            role="alert"></div>
+
+          <p class="code-help">
+            Codes are not case sensitive. Enter your
+            invitation exactly as received.
+          </p>
+
         </div>
       </div>
     </section>
 
-    <!-- ARCHIVES -->
-    <main id="gallery" class="section archives" aria-live="polite">
+    <!-- VERIFIED INVITATION -->
+
+    <section
+      id="yourInvitation"
+      class="invite-section"
+      aria-labelledby="inviteHeading">
+
+      <div class="container">
+
+        <p class="invite-overline">
+          Nighthawks / Inner Circle / Private invitation
+        </p>
+
+        <h2 id="inviteHeading" class="invite-heading">
+          A seat at something <em>different.</em>
+        </h2>
+
+        <p class="invite-intro">
+          Your invitation has been verified. Discover your
+          assigned gathering below. Details are shared as
+          they become available.
+        </p>
+
+        <div id="inviteContent" aria-live="polite">
+          <div class="invite-empty">
+            Preparing your invitation…
+          </div>
+        </div>
+
+        <a class="invite-secondary" href="#gallery">
+          Explore previous gatherings
+        </a>
+
+      </div>
+    </section>
+
+    <!-- PRIVATE ARCHIVE -->
+
+    <section
+      id="gallery"
+      class="section archives"
+      aria-live="polite">
+
       <div class="container pad">
+
         <div class="arch-head">
           <h2>Past Dinners</h2>
           <small>Private archives</small>
         </div>
-        <div id="grid" class="ev-grid"></div>
-      </div>
-    </main>
 
-    <footer class="footer">
-      <div class="container">
-        <div>Inner Circle &nbsp;·&nbsp; by Nighthawks &nbsp;·&nbsp; New York City</div>
-        <div class="footer-links">
-          <a href="privacy.html">Privacy</a> &nbsp;·&nbsp;
-          <a href="terms.html">Terms</a> &nbsp;·&nbsp;
-          <span>© <span id="y"></span> Nighthawks Concierge</span>
-        </div>
+        <div id="grid" class="ev-grid"></div>
+
       </div>
-    </footer>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+    <div class="container">
+
+      <div>
+        Inner Circle &nbsp;·&nbsp; by Nighthawks
+        &nbsp;·&nbsp; New York City
+      </div>
+
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        &nbsp;·&nbsp;
+        <a href="terms.html">Terms</a>
+        &nbsp;·&nbsp;
+        © <span id="y"></span> Nighthawks Concierge
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- VERIFIED WELCOME OVERLAY -->
+
+  <div
+    id="welcomeOverlay"
+    class="welcome-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="welcomeTitle"
+    aria-hidden="true">
+
+    <div class="welcome-content">
+
+      <div class="welcome-mark">
+        Nighthawks / Inner Circle
+      </div>
+
+      <div class="welcome-check" aria-hidden="true">
+        ✓
+      </div>
+
+      <h2 id="welcomeTitle" class="welcome-title">
+        Your invitation is verified.
+      </h2>
+
+      <p class="welcome-copy">
+        Your access code has been verified.<br>
+        A confirmed seat requires a separate RSVP confirmation.
+      </p>
+
+      <button
+        id="welcomeContinue"
+        class="welcome-continue"
+        type="button">
+        Continue to your invitation
+      </button>
+
+    </div>
   </div>
 
-  <!-- Drawer -->
-  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
-  <aside id="drawer" class="drawer" aria-modal="true" aria-hidden="true">
+  <!-- ARCHIVE DETAILS DRAWER -->
+
+  <div
+    id="drawerBackdrop"
+    class="drawer-backdrop"
+    hidden></div>
+
+  <aside
+    id="drawer"
+    class="drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="drawerTitle">
+
     <div class="drawer-head">
+
       <h3 id="drawerTitle">Event</h3>
-      <button class="drawer-close" id="drawerClose">Close</button>
+
+      <button
+        id="drawerClose"
+        class="drawer-close"
+        type="button">
+        Close
+      </button>
+
     </div>
+
     <div class="drawer-body" id="drawerBody"></div>
+
   </aside>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
+  <!-- SUPABASE CLIENT -->
 
-    const SUPA_URL = "https://iyhoqnxhfvphuufuekfc.supabase.co";
-    const SUPA_KEY = "sb_publishable_9bAHUIAzGbtBRE4cevJVtQ_uWuY07e6";
-    const sb = supabase.createClient(SUPA_URL, SUPA_KEY);
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- INNER CIRCLE INVITATION AND WAITLIST LOGIC -->
+
+  <script>
+    "use strict";
+
+    const SUPA_URL =
+      "https://iyhoqnxhfvphuufuekfc.supabase.co";
+
+    const SUPA_KEY =
+      "sb_publishable_9bAHUIAzGbtBRE4cevJVtQ_uWuY07e6";
+
+    const GATEWAY_URL =
+      SUPA_URL + "/functions/v1/inner-circle-gateway";
+
+    // Existing invitation session key.
     const SESSION_KEY = "nh_ic_session_v2";
 
-    const galleryEl  = document.getElementById("gallery");
-    const gridEl     = document.getElementById("grid");
-    const codeInput  = document.getElementById("code");
-    const enterBtn   = document.getElementById("enter");
-    const errEl      = document.getElementById("err");
-    const checkingEl = document.getElementById("checking");
-    const drawer         = document.getElementById("drawer");
-    const drawerBackdrop = document.getElementById("drawerBackdrop");
-    const drawerTitle    = document.getElementById("drawerTitle");
-    const drawerBody     = document.getElementById("drawerBody");
-    const drawerClose    = document.getElementById("drawerClose");
+    // Dinner 002 registration stays closed.
+    const DINNER_002_WAITLIST_RELEASED = false;
+    const DINNER_002_RSVP_RELEASED = false;
 
-    async function validateCode(raw) {
-      const code = (raw || "").trim().toUpperCase();
-      if (!code) return;
-      enterBtn.disabled = true;
-      checkingEl.style.display = "block";
-      errEl.style.display = "none";
-      const { data, error } = await sb
-        .from("invite_codes")
-        .select("id, used_count, max_uses, active")
-        .eq("code", code)
-        .single();
+    const $ = id => document.getElementById(id);
+
+    const codeInput = $("code");
+    const enterBtn = $("enter");
+    const errEl = $("err");
+    const checkingEl = $("checking");
+    const inviteSection = $("yourInvitation");
+    const inviteContent = $("inviteContent");
+    const galleryEl = $("gallery");
+    const gridEl = $("grid");
+    const welcomeOverlay = $("welcomeOverlay");
+    const welcomeContinue = $("welcomeContinue");
+    const drawer = $("drawer");
+    const drawerBackdrop = $("drawerBackdrop");
+    const drawerTitle = $("drawerTitle");
+    const drawerBody = $("drawerBody");
+    const drawerClose = $("drawerClose");
+
+    $("y").textContent = new Date().getFullYear();
+
+    let checkingCode = false;
+    let verifiedCode = null;
+    let unlockedArchive = [];
+
+    // Prevent HTML injection in displayed event data.
+    const escapeHTML = value =>
+      String(value ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[ch]);
+
+    function normalizeCode(value) {
+      return String(value || "").trim().toUpperCase();
+    }
+
+    function validCode(code) {
+      return /^[A-Z0-9]{8,64}$/.test(code);
+    }
+
+    function setError(message) {
+      errEl.textContent = message;
+      errEl.style.display = "block";
       checkingEl.style.display = "none";
-      enterBtn.disabled = false;
-      if (error || !data || !data.active || data.used_count >= data.max_uses) {
-        errEl.style.display = "block";
-        return;
-      }
-      sessionStorage.setItem(SESSION_KEY, code);
-      unlock();
     }
 
-    function unlock() {
-      galleryEl.style.display = "block";
-      loadEvents();
-      galleryEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    function clearError() {
+      errEl.textContent = "";
+      errEl.style.display = "none";
     }
 
-    async function loadEvents() {
-      gridEl.innerHTML = `<div style="grid-column:span 12;color:rgba(245,243,238,.4);font-size:14px;padding:16px 0;">Loading...</div>`;
-      const { data: events, error } = await sb
-        .from("events")
-        .select("*")
-        .eq("active", true)
-        .order("date", { ascending: false });
+    function setBusy(active) {
+      checkingCode = active;
+      enterBtn.disabled = active;
+      enterBtn.textContent = active ? "Checking…" : "Enter";
+      checkingEl.style.display =
+        active ? "block" : "none";
+    }
 
-      if (error || !events || events.length === 0) {
-        gridEl.innerHTML = `<div style="grid-column:span 12;color:rgba(245,243,238,.3);font-size:13px;padding:48px 0;letter-spacing:.06em;">No events yet. Check back soon.</div>`;
-        return;
+    function eventDate(value) {
+      if (!value) return null;
+
+      const raw = String(value).trim();
+
+      const date = /^\d{4}-\d{2}-\d{2}$/.test(raw)
+        ? new Date(raw + "T12:00:00")
+        : new Date(raw);
+
+      return Number.isNaN(date.getTime())
+        ? null
+        : date;
+    }
+
+    function prettyDate(value) {
+      const date = eventDate(value);
+
+      return date
+        ? date.toLocaleDateString("en-US", {
+            month: "long",
+            day: "numeric",
+            year: "numeric"
+          })
+        : "Date to be announced";
+    }
+
+    function isUpcoming(item) {
+      const date = eventDate(item?.date);
+
+      if (!date) return false;
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      return date >= today;
+    }
+
+    function isDinner002(item) {
+      return /dinner\s*0*2\b/i.test(
+        String(item?.title || item?.name || "")
+      );
+    }
+
+    /* SECURE INVITATION VERIFICATION */
+
+    async function fetchPrivateInvitation(code) {
+      const response = await fetch(GATEWAY_URL, {
+        method: "POST",
+        cache: "no-store",
+
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPA_KEY
+        },
+
+        body: JSON.stringify({
+          action: "event",
+          code: code
+        })
+      });
+
+      let payload;
+
+      try {
+        payload = await response.json();
+      } catch {
+        throw new Error("service_unavailable");
       }
 
-      gridEl.innerHTML = "";
-      events.forEach(ev => {
-        const card = document.createElement("article");
-        card.className = "ev";
-        const dateStr = ev.date
-          ? new Date(ev.date).toLocaleDateString("en-US", { month: "long", year: "numeric" })
-          : "TBA";
-        card.innerHTML = `
-          <div class="ev-photo" role="button" aria-label="${ev.title}" data-id="${ev.id}" tabindex="0">
-            <img src="assets/events/${ev.id}.jpg" alt="${ev.title}" loading="lazy" onerror="this.style.display='none'">
+      if (
+        response.status === 429 ||
+        payload?.error === "rate_limited"
+      ) {
+        throw new Error("rate_limited");
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          payload?.error || "service_unavailable"
+        );
+      }
+
+      return payload;
+    }
+
+    /* RENDER PRIVATE INVITATION */
+
+    function renderInvitation(item) {
+      const eventName =
+        item.title || item.name || "Inner Circle Dinner";
+
+      const id = encodeURIComponent(
+        String(item.id || "")
+      );
+
+      const dinner002 = isDinner002(item);
+      const upcoming = isUpcoming(item);
+
+      // Dinner 002 RSVP stays closed.
+      const canRSVP =
+        upcoming &&
+        Boolean(item.id) &&
+        (!dinner002 || DINNER_002_RSVP_RELEASED === true);
+
+      const invitationAction = canRSVP
+        ? `
+          <a
+            class="invite-action"
+            href="./rsvp-form.html?event=${id}">
+            View invitation &amp; RSVP
+          </a>
+
+          <p
+            class="invite-detail"
+            style="font-size:11px">
+            Submitting a request does not guarantee a seat.
+          </p>
+        `
+        : `
+          <p
+            class="invite-detail"
+            style="font-size:12px">
+            ${
+              dinner002
+                ? "Dinner 002 is not accepting RSVPs. The waiting list will open after the venue and chefs are secured."
+                : "RSVP requests are not open for this gathering."
+            }
+          </p>
+        `;
+
+      // Keep unfinished Dinner 002 test details private.
+      const displayName = dinner002
+        ? "Dinner 002"
+        : eventName;
+
+      const displayDate = dinner002
+        ? "Date to be announced"
+        : prettyDate(item.date);
+
+      const displayLocation = dinner002
+        ? "New York City · Venue to be revealed"
+        : (
+            item.location ||
+            "New York City · Venue details to follow"
+          );
+
+      const displayChef = dinner002
+        ? "To be announced"
+        : (
+            item.chef ||
+            "To be announced"
+          );
+
+      // Typography design replaces missing event image.
+      inviteContent.innerHTML = `
+        <article class="invite-card">
+
+          <div class="invite-photo invite-photo--type">
+
+            <span class="invite-type-kicker">
+              Nighthawks / Inner Circle
+            </span>
+
+            <div class="invite-type-title">
+              A different
+              <em>world awaits.</em>
+            </div>
+
+            <span
+              class="invite-type-divider"
+              aria-hidden="true">
+            </span>
+
+            <span class="invite-type-footer">
+              ${
+                dinner002
+                  ? "Dinner 002 · New York City"
+                  : "Private gathering · New York City"
+              }
+            </span>
+
           </div>
-          <div class="ev-name">${ev.title}</div>
-          <div class="ev-meta">
-            <div class="ev-chip">${dateStr}</div>
-            <div class="ev-chip">${ev.location || "New York"}</div>
+
+          <div class="invite-details">
+
+            <span class="invite-kicker">
+              Your private invitation
+            </span>
+
+            <h3 class="invite-event-title">
+              ${escapeHTML(displayName)}
+            </h3>
+
+            <p class="invite-detail">
+              ${escapeHTML(displayDate)}
+            </p>
+
+            <p class="invite-detail">
+              ${escapeHTML(displayLocation)}
+            </p>
+
+            <p class="invite-detail">
+              Chef: ${escapeHTML(displayChef)}
+            </p>
+
+            ${invitationAction}
+
+          </div>
+
+        </article>
+      `;
+    }
+
+    /* RENDER PRIVATE ARCHIVE */
+
+    function renderArchive(entries) {
+      unlockedArchive = entries.filter(item =>
+        item &&
+        typeof item === "object" &&
+        !isUpcoming(item)
+      );
+
+      gridEl.replaceChildren();
+
+      if (!unlockedArchive.length) {
+        gridEl.innerHTML = `
+          <div
+            class="invite-empty"
+            style="grid-column:span 12">
+            Our archive is being curated.
           </div>
         `;
-        gridEl.appendChild(card);
-      });
+        return;
+      }
+
+      for (const item of unlockedArchive) {
+        const id = encodeURIComponent(
+          String(item.id || "")
+        );
+
+        const title = String(
+          item.title ||
+          item.name ||
+          "Inner Circle Dinner"
+        );
+
+        const article = document.createElement("article");
+        article.className = "ev";
+
+        article.innerHTML = `
+          <div
+            class="ev-photo"
+            role="button"
+            tabindex="0"
+            aria-label="View ${escapeHTML(title)}"
+            data-id="${escapeHTML(item.id || "")}">
+
+            <img
+              src="assets/events/${id}.jpg"
+              loading="lazy"
+              alt="${escapeHTML(title)}"
+              onerror="this.style.display='none'">
+
+          </div>
+
+          <div class="ev-name">
+            ${escapeHTML(title)}
+          </div>
+
+          <div class="ev-meta">
+
+            <div class="ev-chip">
+              ${escapeHTML(prettyDate(item.date))}
+            </div>
+
+            <div class="ev-chip">
+              ${escapeHTML(item.location || "New York City")}
+            </div>
+
+          </div>
+        `;
+
+        gridEl.appendChild(article);
+      }
     }
 
-    async function openDrawer(eventId) {
-      const { data: ev } = await sb.from("events").select("*").eq("id", eventId).single();
-      if (!ev) return;
-      const dateStr = ev.date
-        ? new Date(ev.date).toLocaleDateString("en-US", { weekday:"long", month:"long", day:"numeric", year:"numeric" })
-        : "TBA";
-      drawerTitle.textContent = ev.title;
+    /* CHECK INVITATION CODE */
+
+    async function validateCode(raw, options = {}) {
+      if (checkingCode) return;
+
+      const code = normalizeCode(raw);
+      clearError();
+
+      if (!validCode(code)) {
+        setError(
+          "Please enter the complete invitation code (letters and numbers only)."
+        );
+        return;
+      }
+
+      setBusy(true);
+
+      try {
+        const result = await fetchPrivateInvitation(code);
+
+        if (
+          result?.ok !== true ||
+          !result?.event ||
+          !result.event.id
+        ) {
+          setError(
+            "That code isn't valid or is no longer active. Please check your invitation."
+          );
+          return;
+        }
+
+        verifiedCode = code;
+
+        try {
+          sessionStorage.setItem(SESSION_KEY, code);
+        } catch {
+          console.warn(
+            "Private browsing may limit RSVP handoff."
+          );
+        }
+
+        const event = result.event;
+
+        const archive = Array.isArray(result.archive)
+          ? result.archive
+          : [];
+
+        renderInvitation(event);
+        renderArchive(archive);
+
+        $("access").style.display = "none";
+
+        inviteSection.classList.add("visible");
+        galleryEl.style.display = "block";
+
+        if (options.restoring === true) {
+          inviteSection.scrollIntoView({
+            behavior: "auto",
+            block: "start"
+          });
+        } else {
+          welcomeOverlay.classList.add("visible");
+          welcomeOverlay.setAttribute(
+            "aria-hidden",
+            "false"
+          );
+
+          document.body.style.overflow = "hidden";
+          welcomeContinue.focus();
+        }
+
+      } catch (error) {
+        const reason = error instanceof Error
+          ? error.message
+          : "service_unavailable";
+
+        if (reason === "rate_limited") {
+          setError(
+            "Too many attempts. Please try again later."
+          );
+        } else if (reason === "invalid_request") {
+          setError(
+            "Please check the invitation code and try again."
+          );
+        } else {
+          setError(
+            "Unable to check your invitation right now. Please try again shortly."
+          );
+        }
+
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    /* INVITATION FORM */
+
+    $("inviteForm").addEventListener("submit", event => {
+      event.preventDefault();
+      validateCode(codeInput.value);
+    });
+
+    codeInput.addEventListener("input", clearError);
+
+    /* WELCOME OVERLAY */
+
+    welcomeContinue.addEventListener("click", () => {
+      welcomeOverlay.classList.remove("visible");
+
+      welcomeOverlay.setAttribute(
+        "aria-hidden",
+        "true"
+      );
+
+      document.body.style.overflow = "";
+
+      inviteSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+
+    /* ARCHIVE DRAWER */
+
+    function openDrawer(id) {
+      if (!verifiedCode) return;
+
+      const item = unlockedArchive.find(
+        event => String(event.id) === String(id)
+      );
+
+      if (!item) return;
+
+      drawerTitle.textContent =
+        item.title || item.name || "Dinner";
+
       drawerBody.innerHTML = `
-        <div class="drawer-row"><strong>Date</strong><p>${dateStr}</p></div>
-        <div class="drawer-row"><strong>Location</strong><p>${ev.location || "—"}</p></div>
-        <div class="drawer-row"><strong>Chef</strong><p>${ev.chef || "TBA"}</p></div>
-        <div class="drawer-row"><strong>About the chef</strong><p>${ev.bio || "—"}</p></div>
-        <a href="RSVP-form.html?event=${ev.id}" class="reserve-btn">Reserve My Seat →</a>
+        <div class="drawer-row">
+          <strong>Date</strong>
+          <p>${escapeHTML(prettyDate(item.date))}</p>
+        </div>
+
+        <div class="drawer-row">
+          <strong>Location</strong>
+          <p>${escapeHTML(item.location || "Not shared")}</p>
+        </div>
+
+        <div class="drawer-row">
+          <strong>Chef</strong>
+          <p>${escapeHTML(item.chef || "To be announced")}</p>
+        </div>
+
+        <div class="drawer-row">
+          <strong>About the chef</strong>
+          <p>${escapeHTML(item.bio || "Details coming soon.")}</p>
+        </div>
       `;
-      drawer.classList.add("open");
-      drawerBackdrop.classList.add("open");
+
       drawerBackdrop.hidden = false;
-      drawer.setAttribute("aria-hidden","false");
+      drawerBackdrop.classList.add("open");
+      drawer.classList.add("open");
+
+      drawer.setAttribute(
+        "aria-hidden",
+        "false"
+      );
+
       drawerClose.focus();
     }
 
@@ -724,25 +2178,241 @@
       drawer.classList.remove("open");
       drawerBackdrop.classList.remove("open");
       drawerBackdrop.hidden = true;
-      drawer.setAttribute("aria-hidden","true");
+
+      drawer.setAttribute(
+        "aria-hidden",
+        "true"
+      );
     }
 
-    enterBtn.addEventListener("click", () => validateCode(codeInput.value));
-    codeInput.addEventListener("keydown", e => { if (e.key === "Enter") validateCode(codeInput.value); });
-    gridEl.addEventListener("click", e => {
-      const ph = e.target.closest(".ev-photo");
-      if (ph) openDrawer(ph.dataset.id);
-    });
-    drawerClose.addEventListener("click", closeDrawer);
-    drawerBackdrop.addEventListener("click", closeDrawer);
-    window.addEventListener("keydown", e => {
-      if (e.key === "Escape" && drawer.classList.contains("open")) closeDrawer();
+    gridEl.addEventListener("click", event => {
+      const photo = event.target.closest(".ev-photo");
+
+      if (photo) {
+        openDrawer(photo.dataset.id);
+      }
     });
 
-    const seed = new URLSearchParams(location.search).get("code");
-    if (seed) { codeInput.value = seed; validateCode(seed); }
-    const saved = sessionStorage.getItem(SESSION_KEY);
-    if (saved) unlock();
+    gridEl.addEventListener("keydown", event => {
+      if (
+        event.key !== "Enter" &&
+        event.key !== " "
+      ) {
+        return;
+      }
+
+      const photo = event.target.closest(".ev-photo");
+
+      if (photo) {
+        event.preventDefault();
+        openDrawer(photo.dataset.id);
+      }
+    });
+
+    drawerClose.addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+
+    window.addEventListener("keydown", event => {
+      if (
+        event.key === "Escape" &&
+        drawer.classList.contains("open")
+      ) {
+        closeDrawer();
+      }
+    });
+
+    /* RESTORE VERIFIED CODE */
+
+    // Remove invitation codes from URLs before checking.
+    const params = new URLSearchParams(
+      window.location.search
+    );
+
+    const seededCode = params.get("code");
+
+    if (seededCode) {
+      const clean = new URL(window.location.href);
+
+      clean.searchParams.delete("code");
+
+      window.history.replaceState(
+        null,
+        "",
+        clean.pathname + clean.search + clean.hash
+      );
+
+      codeInput.value = normalizeCode(seededCode);
+
+      validateCode(seededCode);
+
+    } else {
+      try {
+        const saved = sessionStorage.getItem(
+          SESSION_KEY
+        );
+
+        if (saved) {
+          codeInput.value = normalizeCode(saved);
+
+          validateCode(saved, {
+            restoring: true
+          });
+        }
+      } catch {
+        // Storage may be unavailable in private browsing.
+      }
+    }
+
+    /* DINNER 002 WAITLIST */
+
+    /*
+      The waitlist is CLOSED by default.
+
+      The form opens only when:
+      1. DINNER_002_WAITLIST_RELEASED is true.
+      2. Supabase reports that the waitlist is open.
+
+      The backend must independently enforce
+      registration status and security rules.
+    */
+
+    (function initializeWaitlist() {
+      const panel = $("waitlistPanel");
+      const label = $("waitlistStatus");
+      const heading = $("waitlistHeading");
+      const note = $("waitlistNote");
+      const form = $("waitlistForm");
+      const message = $("waitlistFeedback");
+      const button = $("waitlistSubmit");
+
+      // Do not open Dinner 002 registration yet.
+      if (
+        !DINNER_002_WAITLIST_RELEASED ||
+        !window.supabase
+      ) {
+        return;
+      }
+
+      const publicClient = window.supabase.createClient(
+        SUPA_URL,
+        SUPA_KEY
+      );
+
+      let backendOpen = false;
+
+      async function loadStatus() {
+        const { data, error } = await publicClient.rpc(
+          "inner_circle_waitlist_status"
+        );
+
+        if (error || data?.open !== true) {
+          return;
+        }
+
+        backendOpen = true;
+
+        panel.classList.add("is-open");
+
+        label.textContent =
+          "Dinner 002 waiting list open";
+
+        heading.textContent =
+          "Request an invitation.";
+
+        note.textContent =
+          "Leave your details for consideration. Seats are limited and selections are made privately.";
+
+        form.hidden = false;
+      }
+
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        if (
+          !backendOpen ||
+          button.disabled ||
+          !form.reportValidity()
+        ) {
+          return;
+        }
+
+        const name =
+          form.elements.full_name.value.trim();
+
+        const email =
+          form.elements.email.value.trim().toLowerCase();
+
+        if (name.length < 2) {
+          message.textContent =
+            "Please enter your full name.";
+          return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Submitting…";
+        message.textContent = "";
+
+        try {
+          const { data, error } = await publicClient.rpc(
+            "join_inner_circle_waitlist",
+            {
+              p_name: name,
+              p_email: email
+            }
+          );
+
+          if (error) {
+            throw error;
+          }
+
+          if (data?.status === "closed") {
+            backendOpen = false;
+            form.hidden = true;
+
+            label.textContent =
+              "Waitlist not yet open";
+
+            note.textContent =
+              "The waiting list is currently closed.";
+
+          } else if (data?.status === "invalid") {
+            message.textContent =
+              "Please check your name and email address.";
+
+          } else if (data?.status === "received") {
+            form.hidden = true;
+
+            heading.textContent =
+              "You're on our list.";
+
+            note.textContent =
+              "If selected, you'll receive a private invitation. No seat is reserved yet.";
+
+            message.textContent =
+              "Your request was received.";
+
+          } else {
+            throw new Error("unexpected_response");
+          }
+
+        } catch {
+          message.textContent =
+            "Your request could not be saved. Please try again.";
+
+        } finally {
+          button.disabled = false;
+
+          button.textContent =
+            "Join the waiting list";
+        }
+      });
+
+      loadStatus().catch(() => {
+        // Leave the waitlist closed if unavailable.
+      });
+    })();
+
   </script>
+
 </body>
 </html>
